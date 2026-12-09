@@ -1006,7 +1006,7 @@ function showResult(kind, status, p, msg) {
   if (kind !== "idle" && camOn) { const n = $("#camNote"); n.className = "cam-note " + kind; n.innerHTML = `<span>${esc(status)}</span>${p && p.nama ? `<small>${esc(p.nama)}</small>` : ""}`; n.hidden = false; clearTimeout(showResult._t); showResult._t = setTimeout(() => n.hidden = true, 2600); }
   if (kind !== "idle") { flashCam(kind === "ok" ? "hit" : kind === "warn" ? "dup" : "miss"); try { navigator.vibrate && navigator.vibrate(kind === "ok" ? 80 : [60, 60, 60]); } catch {} }
   const mood = kind === "ok" ? "happy" : kind === "warn" ? "warn" : kind === "bad" ? "sad" : "wave";
-  r.innerHTML = mascot(mood, 104) + `<div class="txt"><div class="status">${esc(status)}</div>` +
+  r.innerHTML = `<div class="txt"><div class="status">${esc(status)}</div>` +
     (p && p.nama ? `<div class="name">${esc(p.nama)}</div><div class="sub">IC <span class="mono">${esc(icFmt(p.noIC))}</span> · <span class="mono">${esc(p.noMatrik)}</span> · ${esc(p.kursus)} · Sem ${esc(p.semester)}</div>` : "") +
     `<div class="sub">${esc(msg)}</div>` + (p && p.nama && icDigits(p.noIC).length === 12 ? `<div class="bc">${barcodeSVG(icDigits(p.noIC), { h: 30, w: 1.2, fs: 10 })}</div>` : "") + `</div>`;
   void r.offsetWidth; r.classList.add("flash");
